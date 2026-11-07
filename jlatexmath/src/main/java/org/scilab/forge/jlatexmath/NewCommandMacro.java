@@ -46,12 +46,17 @@
 package org.scilab.forge.jlatexmath;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.Matcher;
 
 public class NewCommandMacro {
 
     protected static HashMap<String, String> macrocode = new HashMap<String, String>();
     protected static HashMap<String, String> macroreplacement = new HashMap<String, String>();
+
+    private static HashMap<String, String> predefinedMacrocode;
+    private static HashMap<String, String> predefinedMacroreplacement;
+    private static final HashMap<String, MacroInfo> replacedCommands = new HashMap<String, MacroInfo>();
 
     public NewCommandMacro() {
     }
@@ -60,7 +65,7 @@ public class NewCommandMacro {
         //if (macrocode.get(name) != null)
         //throw new ParseException("Command " + name + " already exists ! Use renewcommand instead ...");
         macrocode.put(name, code);
-        MacroInfo.Commands.put(name, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", nbargs));
+        putCommand(name, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", nbargs));
     }
 
     public static void addNewCommand(String name, String code, int nbargs, String def) throws ParseException {
@@ -68,23 +73,47 @@ public class NewCommandMacro {
             throw new ParseException("Command " + name + " already exists ! Use renewcommand instead ...");
         macrocode.put(name, code);
         macroreplacement.put(name, def);
-        MacroInfo.Commands.put(name, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", nbargs, 1));
+        putCommand(name, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", nbargs, 1));
     }
 
     public static boolean isMacro(String name) {
         return macrocode.containsKey(name);
     }
 
+    static void keepPredefined() {
+        predefinedMacrocode = new HashMap<String, String>(macrocode);
+        predefinedMacroreplacement = new HashMap<String, String>(macroreplacement);
+    }
+
     public static void reset() {
         macrocode.clear();
         macroreplacement.clear();
+        if (predefinedMacrocode != null) {
+            macrocode.putAll(predefinedMacrocode);
+            macroreplacement.putAll(predefinedMacroreplacement);
+        }
+        for (Map.Entry<String, MacroInfo> entry : replacedCommands.entrySet()) {
+            if (entry.getValue() != null) {
+                MacroInfo.Commands.put(entry.getKey(), entry.getValue());
+            } else {
+                MacroInfo.Commands.remove(entry.getKey());
+            }
+        }
+        replacedCommands.clear();
+    }
+
+    private static void putCommand(String name, MacroInfo info) {
+        MacroInfo previous = MacroInfo.Commands.put(name, info);
+        if (predefinedMacrocode != null && !replacedCommands.containsKey(name)) {
+            replacedCommands.put(name, previous);
+        }
     }
 
     public static void addReNewCommand(String name, String code, int nbargs) {
         if (macrocode.get(name) == null)
             throw new ParseException("Command " + name + " is not defined ! Use newcommand instead ...");
         macrocode.put(name, code);
-        MacroInfo.Commands.put(name, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", nbargs));
+        putCommand(name, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", nbargs));
     }
 
     public String executeMacro(TeXParser tp, String[] args) {
