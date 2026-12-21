@@ -148,9 +148,9 @@ public class ColorAtom extends Atom implements Row {
                                 int ib = (int) Math.min(255, Math.max(0, b));
                                 return new Color(ir, ig, ib);
                             } else {
-                                r = (float) Math.min(1, Math.max(0, r));
-                                g = (float) Math.min(1, Math.max(0, g));
-                                b = (float) Math.min(1, Math.max(0, b));
+                                r = Math.min(1, Math.max(0, r));
+                                g = Math.min(1, Math.max(0, g));
+                                b = Math.min(1, Math.max(0, b));
                                 return new Color(r, g, b);
                             }
                         } catch (NumberFormatException e) {
@@ -164,10 +164,10 @@ public class ColorAtom extends Atom implements Row {
                             float y = Float.parseFloat(toks.nextToken().trim());
                             float k = Float.parseFloat(toks.nextToken().trim());
 
-                            c = (float) Math.min(1, Math.max(0, c));
-                            m = (float) Math.min(1, Math.max(0, m));
-                            y = (float) Math.min(1, Math.max(0, y));
-                            k = (float) Math.min(1, Math.max(0, k));
+                            c = Math.min(1, Math.max(0, c));
+                            m = Math.min(1, Math.max(0, m));
+                            y = Math.min(1, Math.max(0, y));
+                            k = Math.min(1, Math.max(0, k));
 
                             return convColor(c, m, y, k);
                         } catch (NumberFormatException e) {
@@ -182,7 +182,7 @@ public class ColorAtom extends Atom implements Row {
                 } else {
                     if (s.indexOf('.') != -1) {
                         try {
-                            float g = (float) Math.min(1, Math.max(Float.parseFloat(s), 0));
+                            float g = Math.min(1, Math.max(Float.parseFloat(s), 0));
 
                             return new Color(g, g, g);
                         } catch (NumberFormatException e) { }

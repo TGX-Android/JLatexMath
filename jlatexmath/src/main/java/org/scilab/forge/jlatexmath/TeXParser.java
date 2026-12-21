@@ -700,6 +700,8 @@ public class TeXParser {
                 case '\n' :
                     line++;
                     col = pos;
+                    pos++;
+                    break;
                 case '\t' :
                 case '\r' :
                     pos++;

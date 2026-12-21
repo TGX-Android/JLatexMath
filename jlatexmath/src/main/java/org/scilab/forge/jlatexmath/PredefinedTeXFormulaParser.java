@@ -82,6 +82,7 @@ public class PredefinedTeXFormulaParser {
         this(JLatexMathAndroid.getResourceAsStream(PredefFile), type);
     }
 
+    @SuppressWarnings({"rawtypes", "unchecked"})
     public void parse(Map predefinedTeXFormulas) {
         // get required string attribute
         String enabledAll = getAttrValueAndCheckIfNotNull("enabled", root);

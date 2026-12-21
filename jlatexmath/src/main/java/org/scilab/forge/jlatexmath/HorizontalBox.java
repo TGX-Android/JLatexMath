@@ -145,7 +145,7 @@ public class HorizontalBox extends Box {
         // that's not equal to NO_FONT
         int fontId = TeXFont.NO_FONT;
         for (ListIterator<Box> it = children.listIterator(children.size()); fontId == TeXFont.NO_FONT && it.hasPrevious();)
-            fontId = ((Box) it.previous()).getLastFontId();
+            fontId = it.previous().getLastFontId();
 
         return fontId;
     }

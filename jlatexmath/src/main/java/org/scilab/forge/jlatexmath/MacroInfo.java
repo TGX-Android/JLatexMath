@@ -90,7 +90,7 @@ public class MacroInfo {
             Object pack = Packages.get(className);
             if (pack == null) {
                 Class<?> cl = Class.forName(className);
-                pack = cl.getConstructor(new Class[0]).newInstance(new Object[0]);
+                pack = cl.getConstructor().newInstance();
                 Packages.put(className, pack);
             }
             this.pack = pack;
@@ -110,7 +110,7 @@ public class MacroInfo {
             Object pack = Packages.get(className);
             if (pack == null) {
                 Class<?> cl = Class.forName(className);
-                pack = cl.getConstructor(new Class[0]).newInstance(new Object[0]);
+                pack = cl.getConstructor().newInstance();
                 Packages.put(className, pack);
             }
             this.pack = pack;

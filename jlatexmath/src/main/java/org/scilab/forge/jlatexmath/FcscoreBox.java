@@ -87,7 +87,7 @@ public class FcscoreBox extends Box {
             // spacing...
             // So the increment (space+thickness) is done in using integer.
             s = sx;
-            AffineTransform t = (AffineTransform) transf.clone();
+            AffineTransform t = transf.clone();
             t.scale(1 / sx, 1 / sy);
             g2.setTransform(t);
         }

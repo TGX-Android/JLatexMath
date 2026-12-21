@@ -89,9 +89,9 @@ public class JavaFontRenderingBox extends Box {
 //        this.text = new TextLayout(str, f.deriveFont(type), TEMPGRAPHIC.getFontRenderContext());
         this.text = new TextLayout(str, f.deriveFont(type), null);
         Rectangle2D rect = text.getBounds();
-        this.height = (float) (-rect.getY() * size / 10);
-        this.depth = (float) (rect.getHeight() * size / 10) - this.height;
-        this.width = (float) ((rect.getWidth() + rect.getX() + 0.4f) * size / 10);
+        this.height = -rect.getY() * size / 10;
+        this.depth = rect.getHeight() * size / 10 - this.height;
+        this.width = (rect.getWidth() + rect.getX() + 0.4f) * size / 10;
     }
 
     public JavaFontRenderingBox(String str, int type, float size) {
