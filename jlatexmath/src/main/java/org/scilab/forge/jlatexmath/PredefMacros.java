@@ -75,7 +75,7 @@ public class PredefMacros {
         NewEnvironmentMacro.addNewEnvironment("aligned", "\\aligned@@env{", "}", 0);
         NewEnvironmentMacro.addNewEnvironment("alignedat", "\\alignedat@@env{#1}{", "}", 1);
         NewEnvironmentMacro.addNewEnvironment("multline", "\\multline@@env{", "}", 0);
-        NewEnvironmentMacro.addNewEnvironment("cases", "\\left\\{\\begin{array}{l@{\\!}l}", "\\end{array}\\right.", 0);
+        NewEnvironmentMacro.addNewEnvironment("cases", "\\left\\{\\begin{array}{l@{\\quad}l}", "\\end{array}\\right.", 0);
         NewEnvironmentMacro.addNewEnvironment("split", "\\begin{array}{rl}", "\\end{array}", 0);
         NewEnvironmentMacro.addNewEnvironment("gather", "\\gather@@env{", "}", 0);
         NewEnvironmentMacro.addNewEnvironment("gathered", "\\gathered@@env{", "}", 0);
