@@ -51,6 +51,7 @@ public class ArrayOfAtoms extends TeXFormula {
 
     public LinkedList<LinkedList<Atom>> array;
     public int col, row;
+    private long cellCount;
 
     public ArrayOfAtoms() {
         super();
@@ -59,7 +60,13 @@ public class ArrayOfAtoms extends TeXFormula {
         row = 0;
     }
 
+    private void countCells(long count) {
+        cellCount += count;
+        TeXParser.countArrayCells(count);
+    }
+
     public void addCol() {
+        countCells(1);
         array.get(row).add(root);
         root = null;
     }
@@ -69,6 +76,7 @@ public class ArrayOfAtoms extends TeXFormula {
             n = 1;
         else if (n > 4096)
             n = 4096;
+        countCells(n);
         array.get(row).add(root);
         for (int i = 1; i < n - 1; i++) {
             array.get(row).add(null);
@@ -116,6 +124,9 @@ public class ArrayOfAtoms extends TeXFormula {
                 col = array.get(i).size();
             }
         }
+
+        // All rows are as wide as the widest one, once they are boxes
+        countCells(Math.max(0, (long) row * col - cellCount));
 
         /* Thanks to Juan Enrique Escobar Robles for this patch
            which let the user have empty columns */

@@ -75,6 +75,10 @@ public abstract class Atom implements Cloneable {
 
     public int alignment = -1;
 
+    public Atom() {
+        TeXParser.countAtom();
+    }
+
     /**
      * Convert this atom into a {@link Box}, using properties set by "parent"
      * atoms, like the TeX style, the last used font, color settings, ...

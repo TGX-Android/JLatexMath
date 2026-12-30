@@ -132,6 +132,26 @@ public class TeXParser {
     private static long firstpassExpansionWork = 0;
     private static final int MAX_LASTPASS_EXPANSIONS = 10000;
     private static int lastpassExpansions = 0;
+
+    // Of a whole formula, as a number in it can make thousands of them
+    private static final int MAX_ATOMS = 100000;
+    private static final int MAX_ARRAY_CELLS = 10000;
+    private static int atomCount = 0;
+    private static long arrayCellCount = 0;
+
+    static void countAtom() {
+        if (++atomCount > MAX_ATOMS) {
+            throw new ParseException("Formula has too many atoms");
+        }
+    }
+
+    static void countArrayCells(long count) {
+        arrayCellCount += count;
+        if (arrayCellCount > MAX_ARRAY_CELLS) {
+            throw new ParseException("Formula has too many cells");
+        }
+    }
+
     private static final Set<String> unparsedContents = new HashSet<String>(6);
     static {
         unparsedContents.add("jlmDynamic");
@@ -406,6 +426,11 @@ public class TeXParser {
     private void firstpass() throws ParseException {
         NewCommandMacro.reset();
         lastpassExpansions = 0;
+        if (parseDepth == 0) {
+            // Parts of a formula have a first pass too
+            atomCount = 0;
+            arrayCellCount = 0;
+        }
         if (len != 0) {
             char ch;
             String com;

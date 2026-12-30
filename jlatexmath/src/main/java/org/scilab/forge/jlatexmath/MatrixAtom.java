@@ -197,6 +197,7 @@ public class MatrixAtom extends Atom {
                 tp = new TeXParser(isPartial, opt.substring(pos), tf, false);
                 Atom at = tp.getArgument();
                 matrix.col++;
+                TeXParser.countArrayCells(matrix.row);
                 for (int j = 0; j < matrix.row; j++) {
                     matrix.array.get(j).add(lposition.size(), at);
                 }
@@ -214,6 +215,9 @@ public class MatrixAtom extends Atom {
                 int nrep =  Integer.parseInt(args[1]);
                 if (nrep < 0 || nrep > 4096)
                     nrep = 4096;
+                if ((long) nrep * args[2].length() > 10000) {
+                    throw new ParseException("Column specification is too complex");
+                }
                 StringBuilder sb = new StringBuilder(nrep * args[2].length());
                 for (int j = 0; j < nrep; j++) {
                     sb.append(args[2]);
